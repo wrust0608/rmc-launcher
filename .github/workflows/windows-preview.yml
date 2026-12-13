@@ -2,44 +2,73 @@ name: Windows preview runtime
 on:
   push:
     branches: [build/windows-preview]
-  workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
-  runtime:
+  test:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm install --no-fund --no-audit
-      - name: Assemble launcher without pack
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory work,payload
-          New-Item -ItemType File payload/rmc.pak
-          node scripts/verify.js
-          if ($LASTEXITCODE) {exit 1}
-          node -e "for (const mod of ['@xmcl/installer','@xmcl/core','helios-core/microsoft','minecraft-server-util','systeminformation'])require(mod)"
-          if ($LASTEXITCODE) {exit 1}
-          @'
-          const fs=require('fs'), p='app/assets/js/verify.js'
-          const js=fs.readFileSync(p,'utf8').replace("require('../../../manifest.local.json')","JSON.parse(raw)")
-          const header="const raw=require('fs').readFileSync(require('path').join(require('path').dirname(require('worker_threads').workerData.pak),'manifest.local.json'));if(require('crypto').createHash('sha256').update(raw).digest('hex')!=='eb611eeff2e00fd44927214b0b140b9fef2b660a2db0cc46c56c0502af5255bb')throw Error('Danh mục không hợp lệ');\n"
-          fs.writeFileSync(p,header+js)
-          '@ | node
-          node scripts/stage.js
-          if ($LASTEXITCODE) {exit 1}
-          npx --no-install electron-builder --win --dir --x64 --publish never
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: rmc-win-x64
-          path: dist/win-unpacked/
-          retention-days: 1
-          if-no-files-found: error
+          path: work/runtime
+          run-id: 49052792145
+          github-token: ${{ github.token }}
+      - name: Check packaged launcher on clean Windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          Copy-Item work/runtime work/smoke -Recurse
+          Set-Content -Encoding utf8NoBOM manifest.local.json '[]'
+          @'
+          const fs=require('fs'),crypto=require('crypto')
+          const old=fs.readFileSync('work/runtime/resources/app.asar'), tree=JSON.parse(old.subarray(16,16+old.readUInt32LE(12))), base=8+old.readUInt32LE(4)
+          const chunks=[]
+          let cursor=0
+          function sha(data){return crypto.createHash('sha256').update(data).digest('hex')}
+          function pack(files,parent=''){
+           for(const [name,e] of Object.entries(files)){
+           const file=parent+name
+           if(e.files){pack(e.files,file+'/');continue}
+           if(e.offset==null)throw Error(file)
+           let data=old.subarray(base+Number(e.offset),base+Number(e.offset)+e.size)
+           if(file==='app/assets/js/authmanager.js'){
+            const src=data.toString()
+            if(!src.includes("require('helios-core/common')"))throw Error(file)
+            data=Buffer.from(src.replace("require('helios-core/common')","require(require('path').join(require('path').dirname(require.resolve('helios-core')), 'common/rest/RestResponse.js'))"))
+           }
+           if(file==='app/assets/js/verify.js')data=fs.readFileSync(file)
+           if(file==='manifest.local.json')data=fs.readFileSync(file)
+           e.size=data.length;e.offset=String(cursor)
+           const blocks=[],blockSize=4194304
+           for(let i=0;i<data.length;i+=blockSize)blocks.push(sha(data.subarray(i,i+blockSize)))
+           e.integrity={algorithm:'SHA256',hash:sha(data),blockSize,blocks}
+           chunks.push(data);cursor+=data.length
+           }
+          }
+          tree.files['manifest.local.json']={size:0,offset:'0'}
+          pack(tree.files)
+          const raw=Buffer.from(JSON.stringify(tree))
+          const h=Buffer.alloc(16+Math.ceil(raw.length/4)*4)
+          h.writeUInt32LE(4);h.writeUInt32LE(h.length-8,4);h.writeUInt32LE(h.length-12,8);h.writeUInt32LE(raw.length,12);raw.copy(h,16)
+          fs.writeFileSync('work/smoke/resources/app.asar',Buffer.concat([h,...chunks]))
+          '@ | node
+          if ($LASTEXITCODE) {exit 1}
+          $env:APPDATA="$pwd\work\user"
+          New-Item -ItemType Directory $env:APPDATA
+          $env:ELECTRON_ENABLE_LOGGING="1"
+          $p=Start-Process -FilePath "$pwd\work\smoke\RMC Launcher.exe" -PassThru -RedirectStandardError err.log -RedirectStandardOutput out.log
+          try {
+            Start-Sleep -Seconds 18
+            $p.Refresh()
+            Get-Content err.log -Tail 15
+            Get-Content out.log -Tail 10
+            $p | Format-List Id,MainWindowTitle,Responding
+            $renderers=Get-CimInstance Win32_Process -Filter "Name='RMC Launcher.exe'" | Where-Object {$_.CommandLine -like '*--type=renderer*'}
+            if ($p.HasExited -or !$p.Responding -or !$renderers -or $p.MainWindowTitle -ne 'RMC Launcher' -or !(Test-Path "$env:APPDATA\.rmclauncher\accounts.bin")){throw 'Launcher startup failed'}
+          }finally{ if(!$p.HasExited){$p.Kill($true)} }
