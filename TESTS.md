@@ -1,5 +1,14 @@
 # Biên bản thử nghiệm • 13/12/2026
 
+## 0.1.7
+
+- Đã kiểm tra 7.336 tệp sau khi khôi phục trong thư mục trống, gồm 2.260 tệp cơ sở và 5.076 tệp bổ sung. Giữ 308 JAR của modpack.
+- Tái hiện lỗi ZipFS trên 0.1.5. Bản 0.1.7 chấp nhận chuỗi 120 tệp tạm hợp lệ và chặn tệp giả dạng, mod lạ, mod bị sửa hoặc bị xóa.
+- Kiểm tra khôi phục TacticalImbuementsMod.badiff từ gói bổ sung và đối chiếu với ZIP gốc.
+- Người dùng xác nhận game chạy tốt sau cập nhật. Chưa kiểm thử cài mới trên Windows sạch, đăng nhập Microsoft hoặc cập nhật tự động.
+
+## Kết quả ban đầu trước các bản vá
+
 Windows, Node.js 26.13.1. Dữ liệu từ ZIP đầy đủ Immersive Fight 4.2.9. Kho 1.316.567.550 byte, SHA-256 1D523338F0563331D60758E97FEF6B4B891E14455F48590D913F193667FA426C.
 
 | Nội dung | Kết quả |

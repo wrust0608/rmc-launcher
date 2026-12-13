@@ -7,7 +7,20 @@ const C=require('./app/assets/js/configmanager'),auth=require('./app/assets/js/a
 const gfx=require('./app/assets/js/graphicsPresets'),runtime=require('./app/assets/js/runtime')
 const {ALLOW_OFFLINE,AZURE_CLIENT_ID}=require('./rmc.json')
 let win,busy=false
-const status=(message,progress)=>win.webContents.send('status',{message,progress})
+let phase='Chuẩn bị'
+const status=(message,progress)=>{
+ if(progress>0&&!message.includes('phiên bản mới'))phase=message
+ win.webContents.send('status',{message,progress})
+}
+function launchError(err){
+ const cause=err?.cause||err?.errors?.[0]||err
+ const raw=String(cause?.code||err?.code||cause?.name||'ERROR')
+ const code=/^[A-Za-z0-9_]{1,45}$/.test(raw)?raw:'ERROR'
+ const detail=String(cause?.message||'').split('\n')[0].replace(/https?:[^ ]+/g,'[URL]').replace(/Bearer .*/ig,'[ẩn]').slice(0,180)
+ const row={time:new Date().toISOString(),phase,code,detail:phase==='Đang mở Minecraft'?'':detail}
+ try{require('fs').appendFileSync(path.join(base,'launcher.log'),JSON.stringify(row)+'\n')}catch{}
+ return 'Lỗi ở bước “'+phase+'” '+(err.host||'')+' ('+code+'). Xem %APPDATA%\\.rmclauncher\\launcher.log'
+}
 const REDIRECT='https://login.microsoftonline.com/common/oauth2/nativeclient'
 function microsoft(){
  if(!AZURE_CLIENT_ID)throw Error('RMC chưa cấu hình mã ứng dụng Microsoft.')
@@ -33,6 +46,7 @@ function state(){
  return {accounts:Object.values(C.getAuthAccounts()).filter(a=>ALLOW_OFFLINE||a.type==='microsoft').map(({uuid,displayName,type})=>({uuid,displayName,type})),selected:C.getSelectedAccount()?.uuid,preset:C.preset(),offline:ALLOW_OFFLINE,low:os.totalmem()<12*2**30,heap:gfx.memory(C.preset()),busy}
 }
 async function start(){
+ phase='Xác minh tài khoản'
  const account=C.getSelectedAccount()
  if(!account||(!ALLOW_OFFLINE&&account.type!=='microsoft'))throw Error('Hãy chọn tài khoản.')
  const root=require('./app/assets/js/pack').safe(base,'instances/rmc')
@@ -79,7 +93,7 @@ else app.whenReady().then(async()=>{
    if(cmd==='preset'&&gfx.ids.includes(value))C.choose(value)
    if(cmd==='play')await start()
   }catch(err){
-   error=err.desc||(/^(RMC |Tên phải|Hãy chọn|Vui lòng|Đã đóng|Không kết nối được Microsoft)/.test(err.message)?err.message:cmd==='play'?'Không thể khởi chạy. Kiểm tra mạng, dung lượng và bộ cài.':'Không thể cập nhật tài khoản.')
+   error=err.desc||(/^(RMC |Tên phải|Hãy chọn|Vui lòng|Đã đóng|Không kết nối được Microsoft)/.test(err.message)?err.message:cmd==='play'?launchError(err):'Không thể cập nhật tài khoản.')
   }finally{busy=false}
   return {...state(),error}
  })

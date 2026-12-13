@@ -1,5 +1,9 @@
 # RMC Launcher • Hướng dẫn quản trị
 
+## Cập nhật 0.1.7
+
+Khi build lại, nhập mới từ ZIP gốc để lấy đủ hotai, global_packs, resources và minemenu. Không dùng lại thư mục pack-src đã nhập bằng script cũ nếu thiếu bốn thư mục này. Bản NSIS 0.1.7 dùng kho cơ sở rmc.pak và gói bổ sung rmc-017.pak để hỗ trợ nâng cấp từ 0.1.6. Quy trình nhập mới gộp tất cả trong rmc.pak. Bản 0.1.7 cung cấp cập nhật thủ công qua GitHub Releases.
+
 ## Trạng thái
 
 Mã phát triển cho Windows x64. Nhánh gốc HeliosLauncher 2.2.1 tại 86e4316b963b54ff052be9ec80f316b8f842cf87. Giữ và điều chỉnh AuthManager, ConfigManager, bộ khoá ngôn ngữ và luồng OAuth của Helios. Thay phần phân phối từ xa bằng kho cục bộ, dùng @xmcl cho Minecraft và Forge. Giữ LICENSE.txt khi phân phối. MIT chỉ áp dụng cho mã thuộc phạm vi giấy phép đó.
