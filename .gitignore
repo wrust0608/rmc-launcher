@@ -1,6 +1,11 @@
-/node_modules/
-/.vs/
-/.vscode/
-/target/
-/logs/
-/dist/
+work/
+payload/
+dist/
+node_modules/
+stage/
+*.zip
+*.jar
+*.pak
+*.pfx
+.env*
+manifest.local.json

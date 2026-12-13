@@ -1,0 +1,344 @@
+
+[ejs.landing]
+updateAvailableTooltip = "Có bản cập nhật"
+usernamePlaceholder = "Tên người chơi"
+usernameEditButton = "Đổi tài khoản"
+settingsTooltip = "Cài đặt"
+serverStatus = "Máy chủ"
+serverStatusPlaceholder = "Đang kiểm tra"
+mojangStatus = "Dịch vụ Mojang"
+mojangStatusTooltipTitle = "Trạng thái dịch vụ"
+mojangStatusNETitle = "Chưa có dữ liệu"
+newsButton = "Tin tức"
+launchButton = "CHƠI"
+launchButtonPlaceholder = "Đang chuẩn bị"
+launchDetails = "Tiến trình"
+newsNavigationStatus = "Trang"
+newsErrorLoadSpan = "Không tải được tin"
+newsErrorFailedSpan = "Kết nối thất bại"
+newsErrorRetryButton = "Thử lại"
+newsErrorNoneSpan = "Chưa có tin"
+
+[ejs.login]
+loginCancelText = "Huỷ"
+loginSubheader = "Đăng nhập"
+loginEmailError = "Email không hợp lệ"
+loginEmailPlaceholder = "Email"
+loginPasswordError = "Hãy nhập mật khẩu"
+loginPasswordPlaceholder = "Mật khẩu"
+loginForgotPasswordLink = "Quên mật khẩu"
+loginForgotPasswordText = "Khôi phục tài khoản"
+loginRememberMeText = "Ghi nhớ tôi"
+loginButtonText = "Đăng nhập"
+loginNeedAccountLink = "Đăng ký"
+loginNeedAccountText = "Chưa có tài khoản?"
+loginPasswordDisclaimer1 = "Bảo vệ thông tin đăng nhập."
+loginPasswordDisclaimer2 = "Không chia sẻ mật khẩu."
+
+[ejs.loginOptions]
+loginOptionsTitle = "Chọn cách đăng nhập"
+loginWithMicrosoft = "Đăng nhập Microsoft"
+loginWithMojang = "Đăng nhập Mojang"
+cancelButton = "Huỷ"
+
+[ejs.overlay]
+serverSelectHeader = "Chọn máy chủ"
+serverSelectConfirm = "Xác nhận"
+serverSelectCancel = "Huỷ"
+accountSelectHeader = "Chọn tài khoản"
+accountSelectConfirm = "Xác nhận"
+accountSelectCancel = "Huỷ"
+
+[ejs.settings]
+navHeaderText = "Cài đặt"
+navAccount = "Tài khoản"
+navMinecraft = "Minecraft"
+navMods = "Bản mod"
+navJava = "Java"
+navLauncher = "Trình khởi chạy"
+navAbout = "Giới thiệu"
+navUpdates = "Cập nhật"
+navDone = "Xong"
+tabAccountHeaderText = "Tài khoản"
+tabAccountHeaderDesc = "Quản lý tài khoản đã lưu"
+microsoftAccount = "Tài khoản Microsoft"
+addMicrosoftAccount = "Thêm tài khoản Microsoft"
+mojangAccount = "Tài khoản Mojang"
+addMojangAccount = "Thêm tài khoản Mojang"
+minecraftTabHeaderText = "Minecraft"
+minecraftTabHeaderDesc = "Cài đặt trò chơi"
+gameResolutionTitle = "Độ phân giải"
+launchFullscreenTitle = "Toàn màn hình"
+autoConnectTitle = "Tự kết nối"
+launchDetachedTitle = "Chạy độc lập"
+launchDetachedDesc = "Giữ trò chơi khi đóng trình khởi chạy"
+tabModsHeaderText = "Bản mod"
+tabModsHeaderDesc = "Cài đặt nội dung"
+switchServerButton = "Đổi máy chủ"
+requiredMods = "Bắt buộc"
+optionalMods = "Tuỳ chọn"
+dropinMods = "Bổ sung"
+addMods = "Thêm"
+dropinRefreshNote = "Làm mới để áp dụng"
+shaderpacks = "Gói đổ bóng"
+shaderpackDesc = "Thiết lập ánh sáng"
+selectShaderpack = "Chọn gói đổ bóng"
+tabJavaHeaderText = "Java"
+tabJavaHeaderDesc = "Thiết lập Java"
+memoryTitle = "Bộ nhớ"
+maxRAM = "RAM tối đa"
+minRAM = "RAM tối thiểu"
+memoryDesc = "Bộ nhớ dành cho trò chơi"
+memoryTotalTitle = "Tổng RAM"
+memoryAvailableTitle = "RAM khả dụng"
+javaExecutableTitle = "Tệp chạy Java"
+javaExecSelDialogTitle = "Chọn Java"
+javaExecSelButtonText = "Chọn tệp"
+javaExecDesc = "Đường dẫn tới Java"
+javaPathDesc = "Kiểm tra đường dẫn"
+jvmOptsTitle = "Tham số JVM"
+jvmOptsDesc = "Tuỳ chỉnh máy ảo Java"
+launcherTabHeaderText = "Trình khởi chạy"
+launcherTabHeaderDesc = "Cài đặt chung"
+allowPrereleaseTitle = "Nhận bản thử nghiệm"
+allowPrereleaseDesc = "Cho phép cập nhật sớm"
+dataDirectoryTitle = "Thư mục dữ liệu"
+selectDataDirectory = "Chọn thư mục dữ liệu"
+chooseFolder = "Chọn thư mục"
+dataDirectoryDesc = "Nơi lưu dữ liệu"
+aboutTabHeaderText = "Giới thiệu"
+aboutTabHeaderDesc = "Thông tin ứng dụng"
+aboutTitle = "RMC Launcher"
+stableRelease = "Bản ổn định"
+versionText = "Phiên bản"
+sourceGithub = "Mã nguồn GitHub"
+support = "Hỗ trợ"
+devToolsConsole = "Công cụ phát triển"
+releaseNotes = "Ghi chú phát hành"
+changelog = "Thay đổi"
+noReleaseNotes = "Chưa có ghi chú"
+viewReleaseNotes = "Xem ghi chú"
+launcherUpdatesHeaderText = "Cập nhật"
+launcherUpdatesHeaderDesc = "Quản lý phiên bản"
+checkForUpdates = "Kiểm tra cập nhật"
+whatsNew = "Điểm mới"
+updateReleaseNotes = "Ghi chú cập nhật"
+
+[ejs.waiting]
+waitingText = "Vui lòng chờ"
+
+[ejs.welcome]
+continueButton = "Tiếp tục"
+
+[js.discord]
+waiting = "Đang chờ"
+state = "Trạng thái"
+
+[js.index]
+microsoftLoginTitle = "Đăng nhập Microsoft"
+microsoftLogoutTitle = "Đăng xuất Microsoft"
+
+[js.login]
+login = "Đăng nhập"
+loggingIn = "Đang đăng nhập"
+success = "Thành công"
+tryAgain = "Thử lại"
+
+[js.login.error]
+invalidValue = "Giá trị không hợp lệ"
+requiredValue = "Vui lòng điền trường này"
+
+[js.login.error.unknown]
+title = "Lỗi đăng nhập"
+desc = "Vui lòng thử lại."
+
+[js.landing.launch]
+pleaseWait = "Vui lòng chờ"
+failureTitle = "Khởi chạy thất bại"
+failureText = "Không thể mở trò chơi."
+okay = "Đồng ý"
+
+[js.landing.selectedAccount]
+noAccountSelected = "Chưa chọn tài khoản"
+
+[js.landing.selectedServer]
+noSelection = "Chưa chọn"
+loading = "Đang tải"
+
+[js.landing.serverStatus]
+server = "Máy chủ"
+offline = "Ngoại tuyến"
+players = "Người chơi"
+
+[js.landing.systemScan]
+checking = "Kiểm tra Java"
+noCompatibleJava = "Không tìm thấy Java tương thích"
+installJavaMessage = "Cần tải Java 17 để tiếp tục."
+installJava = "Cài Java"
+installJavaManually = "Cài thủ công"
+javaDownloadPrepare = "Chuẩn bị tải Java"
+javaDownloadFailureTitle = "Không tải được Java"
+javaDownloadFailureText = "Hãy kiểm tra kết nối."
+javaRequired = "Cần Java"
+javaRequiredMessage = "Hãy cài Java 17."
+javaRequiredDismiss = "Đóng"
+javaRequiredCancel = "Huỷ"
+
+[js.landing.downloadJava]
+findJdkFailure = "Không tìm thấy Java"
+javaDownloadCorruptedError = "Tệp Java bị hỏng"
+extractingJava = "Đang giải nén Java"
+javaInstalled = "Đã cài Java"
+
+[js.landing.dlAsync]
+loadingServerInfo = "Đang tải thông tin máy chủ"
+fatalError = "Lỗi nghiêm trọng"
+unableToLoadDistributionIndex = "Không đọc được danh mục"
+pleaseWait = "Vui lòng chờ"
+errorDuringLaunchTitle = "Lỗi khởi chạy"
+seeConsoleForDetails = "Kiểm tra nhật ký để biết thêm."
+validatingFileIntegrity = "Đang kiểm tra tệp"
+errorDuringFileVerificationTitle = "Không xác minh được tệp"
+downloadingFiles = "Đang tải dữ liệu"
+errorDuringFileDownloadTitle = "Tải dữ liệu thất bại"
+preparingToLaunch = "Đang chuẩn bị"
+launchingGame = "Đang mở trò chơi"
+launchWrapperNotDownloaded = "Thiếu thành phần khởi chạy"
+doneEnjoyServer = "Chúc bạn chơi vui!"
+checkConsoleForDetails = "Xem nhật ký để biết thêm."
+
+[js.landing.news]
+checking = "Đang kiểm tra"
+
+[js.landing.discord]
+loading = "Đang tải"
+joining = "Đang kết nối"
+joined = "Đã kết nối"
+
+[js.overlay]
+dismiss = "Đóng"
+
+[js.settings.fileSelectors]
+executables = "Tệp thực thi"
+allFiles = "Tất cả tệp"
+
+[js.settings.mstfLogin]
+errorTitle = "Lỗi đăng nhập"
+errorMessage = "Không đăng nhập được Microsoft."
+okButton = "Đồng ý"
+
+[js.settings.mstfLogout]
+errorTitle = "Lỗi đăng xuất"
+errorMessage = "Không đăng xuất được Microsoft."
+okButton = "Đồng ý"
+
+[js.settings.authAccountSelect]
+selectButton = "Chọn"
+selectedButton = "Đã chọn"
+
+[js.settings.authAccountLogout]
+lastAccountWarningTitle = "Tài khoản cuối cùng"
+lastAccountWarningMessage = "Bạn sẽ cần đăng nhập lại."
+confirmButton = "Đăng xuất"
+cancelButton = "Huỷ"
+
+[js.settings.authAccountPopulate]
+username = "Tên người chơi"
+uuid = "Mã tài khoản"
+selectAccount = "Chọn tài khoản"
+selectedAccount = "Đang dùng"
+logout = "Đăng xuất"
+
+[js.settings.dropinMods]
+removeButton = "Gỡ"
+deleteFailedTitle = "Không thể xoá"
+deleteFailedMessage = "Hãy kiểm tra quyền ghi."
+failedToggleTitle = "Không thể thay đổi"
+okButton = "Đồng ý"
+
+[js.settings.serverListing]
+mainServer = "Máy chủ chính"
+
+[js.settings.java]
+selectedJava = "Java đã chọn"
+invalidSelection = "Java không hợp lệ"
+requiresJava = "Yêu cầu Java"
+availableOptions = "Lựa chọn khả dụng"
+
+[js.settings.about]
+preReleaseTitle = "Bản thử nghiệm"
+stableReleaseTitle = "Bản ổn định"
+releaseNotesFailed = "Không tải được ghi chú"
+
+[js.settings.updates]
+newReleaseTitle = "Có phiên bản mới"
+newPreReleaseTitle = "Có bản thử nghiệm mới"
+downloadingButton = "Đang tải"
+downloadButton = "Tải xuống"
+latestVersionTitle = "Đang dùng bản mới nhất"
+checkForUpdatesButton = "Kiểm tra cập nhật"
+checkingForUpdatesButton = "Đang kiểm tra"
+
+[js.settings.msftLogin]
+errorTitle = "Lỗi đăng nhập"
+errorMessage = "Không hoàn tất được đăng nhập Microsoft."
+okButton = "Đồng ý"
+
+[js.uibinder.startup]
+fatalErrorTitle = "Không thể khởi động"
+fatalErrorMessage = "Kiểm tra dữ liệu cài đặt."
+closeButton = "Đóng"
+
+[js.uibinder.validateAccount]
+failedMessageTitle = "Phiên đã hết hạn"
+failedMessage = "Hãy đăng nhập lại."
+failedMessageSelectAnotherAccount = "Bạn có thể chọn tài khoản khác."
+loginButton = "Đăng nhập"
+selectAnotherAccountButton = "Đổi tài khoản"
+
+[js.uicore.autoUpdate]
+checkingForUpdateButton = "Đang kiểm tra"
+installNowButton = "Cài ngay"
+checkForUpdatesButton = "Kiểm tra cập nhật"
+
+[js.auth.microsoft.error]
+noProfileTitle = "Thiếu hồ sơ Minecraft"
+noProfileDesc = "Tài khoản chưa có hồ sơ Minecraft Java."
+noXboxAccountTitle = "Thiếu tài khoản Xbox"
+noXboxAccountDesc = "Hãy tạo hồ sơ Xbox."
+xblBannedTitle = "Tài khoản bị khoá"
+xblBannedDesc = "Hãy liên hệ hỗ trợ Xbox."
+under18Title = "Giới hạn độ tuổi"
+under18Desc = "Kiểm tra quyền chơi trực tuyến trong nhóm gia đình."
+unknownTitle = "Lỗi Microsoft"
+unknownDesc = "Hãy thử đăng nhập lại."
+
+[js.auth.mojang.error]
+methodNotAllowedTitle = "Phương thức bị từ chối"
+methodNotAllowedDesc = "Dịch vụ không hỗ trợ thao tác này."
+notFoundTitle = "Không tìm thấy"
+notFoundDesc = "Dịch vụ không tồn tại."
+accountMigratedTitle = "Tài khoản đã chuyển đổi"
+accountMigratedDesc = "Hãy đăng nhập Microsoft."
+invalidCredentialsTitle = "Sai thông tin"
+invalidCredentialsDesc = "Kiểm tra thông tin đăng nhập."
+tooManyAttemptsTitle = "Quá nhiều lần thử"
+tooManyAttemptsDesc = "Vui lòng thử lại sau."
+invalidTokenTitle = "Phiên không hợp lệ"
+invalidTokenDesc = "Hãy đăng nhập lại."
+tokenHasProfileTitle = "Hồ sơ đã liên kết"
+tokenHasProfileDesc = "Hãy chọn tài khoản khác."
+credentialsMissingTitle = "Thiếu thông tin"
+credentialsMissingDesc = "Hãy đăng nhập lại."
+invalidSaltVersionTitle = "Phiên bản xác thực sai"
+invalidSaltVersionDesc = "Cập nhật ứng dụng."
+unsupportedMediaTypeTitle = "Định dạng không hỗ trợ"
+unsupportedMediaTypeDesc = "Không đọc được phản hồi."
+accountGoneTitle = "Tài khoản không tồn tại"
+accountGoneDesc = "Chọn tài khoản khác."
+unreachableTitle = "Không thể kết nối"
+unreachableDesc = "Kiểm tra mạng."
+gameNotPurchasedTitle = "Chưa sở hữu trò chơi"
+gameNotPurchasedDesc = "Cần Minecraft Java Edition."
+unknownErrorTitle = "Lỗi không xác định"
+unknownErrorDesc = "Vui lòng thử lại."

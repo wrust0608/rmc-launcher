@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'">
+<title>RMC Launcher</title><link rel="stylesheet" href="style.css">
+<header><strong>◈　RMC</strong> LAUNCHER <span></span><button id="about">Giới thiệu</button><button id="min" aria-label="Thu nhỏ">─</button><button id="close" aria-label="Đóng">✕</button></header>
+<main><section class="row"><button id="user"><b id="avatar">＋</b><span>TÀI KHOẢN<br><strong id="name">Đăng nhập</strong></span>　⌄</button><div id="ping">Đang kiểm tra máy chủ…</div></section>
+<section id="cards">
+<button data-id="ultra"><small>01　/　ĐỒ HOẠ</small><b>Tối đa</b>Complementary · 16 chunk</button>
+<button data-id="balanced"><small>02　/　ĐỒ HOẠ</small><b>Cân bằng</b>Photon · 10 chunk</button>
+<button data-id="light"><small>03　/　ĐỒ HOẠ</small><b>Nhẹ</b>Iris Xe · 8 chunk</button>
+</section>
+<section class="row"><div class="progress"><div id="note"></div><div id="msg">Sẵn sàng</div><progress id="bar" max="100" value="0"></progress></div><button id="play">▶　CHƠI</button></section></main>
+<dialog id="modal"><button class="exit" id="dismiss">✕</button><article id="accounts"><h2>Tài khoản</h2><select aria-label="Tài khoản đã lưu" id="list"></select><button id="logout">Đăng xuất</button><hr><button id="ms">Đăng nhập Microsoft</button><form id="local"><input aria-label="Tên ngoại tuyến" id="nick" placeholder="Tên ngoại tuyến" maxlength="16" required><button>Thêm tài khoản</button></form><p id="error"></p></article>
+<article id="info"><h2>Giới thiệu</h2><b>RMC Launcher</b><p>Minecraft 1.20.1 · Forge 47.4.6</p><p>Dựa trên HeliosLauncher của Daniel D. Scalzi, giấy phép MIT.</p><button id="update">Xem bản phát hành trên GitHub ↗</button></article></dialog>
+<script src="renderer.js"></script></html>
