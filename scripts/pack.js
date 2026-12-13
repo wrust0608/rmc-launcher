@@ -15,8 +15,11 @@ for(const id of ['mc_titlescreen_singleplayer_button','mc_titlescreen_multiplaye
 menu+=block('addbutton').replace(/  background(normal|hovered) = .*\n/g,'').replace(/orientation = .*/,'orientation = mid-centered').replace(/buttonaction = .*/,'buttonaction = joinserver;rmc.localto.net:2534%btnaction_splitter_fm%').replace(/  label = .*/,'  label = Vào RMC').replace(/  hoverlabel = .*/,'  hoverlabel = Vào RMC').replace(/  x = .*/,'  x = -100').replace(/  y = .*/,'  y = -7').replace(/width = .*/,'width = 200').replace(/height = .*/,'height = 20')
 const overlay={[dir+'123.txt']:Buffer.from(menu+'\n'+credit),[dir+'4445.txt']:Buffer.from(read(4445)+'\n'+credit)}
 for(const id of [12,456])overlay[dir+id+'.txt']=Buffer.from(read(id).replace('is_enabled = true','is_enabled = false'))
-if(fs.existsSync('work/RMC-VietHoa.zip'))overlay['resourcepacks/RMC-VietHoa.zip']=fs.readFileSync('work/RMC-VietHoa.zip')
-fs.mkdirSync('payload',{recursive:true})
-const list=build(src,'payload/rmc.pak',overlay)
-fs.writeFileSync('manifest.local.json',JSON.stringify(list))
-console.log(list.length,fs.statSync('payload/rmc.pak').size)
+const original=require('./localize')(src,overlay)
+const out=process.env.RMC_OUTPUT
+const pak=out?out+'/rmc.pak':'payload/rmc.pak'
+fs.mkdirSync(out||'payload',{recursive:true})
+const list=build(src,pak,overlay)
+for(const e of list)if(original[e.path])e.upgradeFrom=original[e.path]
+fs.writeFileSync(out?out+'/manifest.local.json':'manifest.local.json',JSON.stringify(list))
+console.log(list.length,fs.statSync(pak).size)

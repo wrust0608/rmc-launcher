@@ -1,8 +1,8 @@
 # RMC Launcher • Hướng dẫn quản trị
 
-## Cập nhật 0.1.7
+## Cập nhật 0.1.8
 
-Khi build lại, nhập mới từ ZIP gốc để lấy đủ hotai, global_packs, resources và minemenu. Không dùng lại thư mục pack-src đã nhập bằng script cũ nếu thiếu bốn thư mục này. Bộ cài NSIS 0.1.7 chứa sẵn cả rmc.pak và rmc-017.pak. Chỉ phát hành một tệp Setup x64 cho cả cài mới và nâng cấp. Quy trình nhập mới gộp tất cả trong rmc.pak. Bản 0.1.7 cung cấp cập nhật thủ công qua GitHub Releases.
+Khi build lại, nhập mới từ ZIP gốc để lấy đủ hotai, global_packs, resources và minemenu. Không dùng lại thư mục pack-src đã nhập bằng script cũ nếu thiếu bốn thư mục này. Bộ cài đầy đủ dùng một kho rmc.pak cho cả máy mới và máy nâng cấp. Chỉ đưa Setup x64 lên Release.
 
 ## Trạng thái
 
@@ -31,7 +31,7 @@ Bước nhập chỉ dùng khi chưa có work/pack-src. Máy build cần kết n
 
 - Khi thay gói, đổi tên work/pack-src cũ để dự phòng, cập nhật tên ZIP con và tên instance trong scripts/import.ps1 nếu thay phiên bản. Chạy lại nhập và kiểm tra cấu hình FancyMenu v2, shader, danh sách tệp. Không thay đổi nội dung JAR.
 - scripts/pack.js tạo payload/rmc.pak gồm các khối độc lập và manifest.local.json chứa path, SHA-1, size, offset, length và cờ nén. Hai tệp phải cùng phiên bản. Kho hiện tại nhúng qua extraResources. Khi vượt ngưỡng 1,85 GB, script chặn build để tránh tạo bộ cài quá lớn. Chưa có quy trình phát hành kho rời.
-- Bản dịch theo yêu cầu đang hoãn. Khi được chốt, đặt gói hoàn chỉnh work/RMC-VietHoa.zip gồm pack.mcmeta cho 1.20.1, assets, ghi công Việt hoá bởi RMC – rmc.localto.net và LICENSE-VIETHOA.txt theo CC BY-NC-ND 4.0 cho phần được phép. Chạy lại build. Launcher tự thêm gói cuối danh sách resourcePacks. Không đưa dữ liệu server vào ZIP client.
+- Đặt IMF-4.2.9-VietHoa-Client-Overlay.zip vào work trước khi build. scripts/localize.js kiểm tra SHA-256 của overlay và hai bản resource pack trùng nhau. Khi cập nhật bản dịch, đối chiếu báo cáo QA và cập nhật các mã kiểm tra. Chỉ nhúng một bản resourcepacks/RMC-VietHoa.zip. Dùng menu RMC và giữ phím, âm thanh cá nhân. Khi nâng cấp, chỉ thay các tệp nhiệm vụ, lớp và MineMenu đã có nếu SHA-1 khớp bản gốc. Không đưa overlay máy chủ vào bộ cài.
 - Lần đầu chơi cần mạng tải Temurin 17, Minecraft, tài nguyên Mojang và Forge. Thư mục dữ liệu là %APPDATA%\.rmclauncher. Nếu cài thư viện bị hỏng, đóng game và đổi tên tệp common\1.20.1-47.4.6.ready để chạy lại bước cài.
 - Trước khi chơi, tệp ngoài danh mục trong mods của instance riêng sẽ bị xoá. Không dùng thư mục này lưu dữ liệu cá nhân. Các cấu hình người dùng đã có được giữ, trừ bố cục FancyMenu và các khoá preset. Cập nhật cấu hình khác cần kiểm tra chuyển đổi riêng. Không tự ghi đè toàn bộ options.txt.
 - Kiểm tra lúc khởi động, giám sát thư mục và ẩn nút là biện pháp phía máy khách. Máy chủ phải tự thực thi quy tắc truy cập. Ứng dụng không ngăn phiên bản Minecraft khác hoặc tất cả đường dẫn trong mod bên thứ ba.

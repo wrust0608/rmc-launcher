@@ -35,7 +35,7 @@ function applyPreset(root,id,ram){
  }
  const pack='file/RMC-VietHoa.zip'
  const prev=fs.readFileSync(safe(root,'options.txt'),'utf8').match(/^resourcePacks:(.*)$/m)
- const packs=JSON.parse(prev?.[1]||'[]').filter(x=>x!==pack)
+ const packs=JSON.parse(prev?.[1]||'[]').filter(x=>x!==pack&&x!=='file/IMF-VietHoa.zip')
  if(fs.existsSync(safe(root,'resourcepacks/RMC-VietHoa.zip')))packs.push(pack)
  merge('options.txt',{lang:'vi_vn',resourcePacks:JSON.stringify(packs),renderDistance:pick(16,10,8),simulationDistance:pick(10,8,6),graphicsMode:+on,ao:true,biomeBlendRadius:2-i,particles:i,entityDistanceScaling:pick(1,.85,.75),maxFps:pick(260,144,60),enableVsync:false,mipmapLevels:on?4:2,renderClouds:JSON.stringify(pick('true','fast','false'))})
  const high='ComplementaryReimagined_r5.8.1 + EuphoriaPatches_1.9.3'

@@ -49,7 +49,11 @@ function repair(root,pak,list,onProgress=()=>{},supplement=false){
    if(++i%25===0)onProgress(i/list.length)
    const dest=safe(root,e.path)
    const mutable=/^(options\.txt$|minemenu\/|config\/(?!fancymenu\/customization\/)|defaultconfigs\/|shaderpacks\/[^/]+\.txt$)/.test(e.path)
-   if(fs.existsSync(dest)&&(mutable||fs.statSync(dest).size===e.size&&hash(fs.readFileSync(dest))===e.sha1))continue
+   if(fs.existsSync(dest)){
+    if(mutable&&!e.upgradeFrom)continue
+    const current=hash(fs.readFileSync(dest))
+    if(current===e.sha1||(mutable&&current!==e.upgradeFrom))continue
+   }
    const block=Buffer.alloc(e.length)
    if(fs.readSync(fd,block,0,e.length,e.offset)!==block.length)throw Error('Kho dữ liệu bị thiếu')
    const data=e.compressed?z.inflateRawSync(block,{maxOutputLength:e.size}):block
