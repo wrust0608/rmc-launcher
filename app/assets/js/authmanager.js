@@ -2,7 +2,7 @@
 // Requirements
 const ConfigManager          = require('./configmanager')
 const { LoggerUtil }         = require('helios-core')
-const { RestResponseStatus } = require('helios-core/common')
+const { RestResponseStatus } = require(require('path').join(require('path').dirname(require.resolve('helios-core')), 'common/rest/RestResponse.js'))
 const { MicrosoftAuth, MicrosoftErrorCode } = require('helios-core/microsoft')
 const { AZURE_CLIENT_ID }    = require('../../../rmc.json')
 const Lang = require('./langloader')
