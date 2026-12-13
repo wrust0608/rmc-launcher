@@ -4,12 +4,9 @@ Trình khởi chạy tiếng Việt dành cho RMC, Minecraft Java 1.20.1 và For
 
 ## Cài đặt
 
-Mở [GitHub Releases](https://github.com/wrust0608/rmc-launcher/releases) và chọn một tệp phù hợp.
+Tải **RMC-Launcher-0.1.7-Setup-x64.exe** từ [GitHub Releases](https://github.com/wrust0608/rmc-launcher/releases). Bộ cài này dùng cho cả cài mới và nâng cấp trực tiếp từ các bản 0.1.x trước đó, kể cả 0.1.6.
 
-- **Setup** dành cho máy mới hoặc bản cũ hơn 0.1.6.
-- **Patch** chỉ nâng cấp từ 0.1.6. Nếu đang dùng 0.1.7, bạn không cần cài lại.
-
-Đóng game và launcher trước khi cài. Lần chơi đầu cần Internet để tải Java 17, Minecraft và Forge. Launcher quản lý riêng thư mục mods của RMC và xoá tệp ngoài danh mục khi khởi chạy. Bản này chưa ký số, chưa tích hợp gói Việt hóa modpack và chưa cấu hình đăng nhập Microsoft.
+Đóng game và launcher, chạy tệp Setup rồi mở RMC Launcher và chọn **Chơi**. Lần chơi đầu cần Internet để tải Java 17, Minecraft và Forge. Launcher quản lý riêng thư mục mods của RMC và xoá tệp ngoài danh mục khi khởi chạy. Bản này chưa ký số, chưa tích hợp gói Việt hóa modpack và chưa cấu hình đăng nhập Microsoft.
 
 Bản 0.1.7 bổ sung dữ liệu Hotai cho Tactical Imbuements và Epic Fight, khôi phục global_packs, resources và minemenu, đồng thời xử lý tệp tạm ZipFS của Connector.
 

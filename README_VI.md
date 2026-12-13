@@ -2,7 +2,7 @@
 
 ## Cập nhật 0.1.7
 
-Khi build lại, nhập mới từ ZIP gốc để lấy đủ hotai, global_packs, resources và minemenu. Không dùng lại thư mục pack-src đã nhập bằng script cũ nếu thiếu bốn thư mục này. Bản NSIS 0.1.7 dùng kho cơ sở rmc.pak và gói bổ sung rmc-017.pak để hỗ trợ nâng cấp từ 0.1.6. Quy trình nhập mới gộp tất cả trong rmc.pak. Bản 0.1.7 cung cấp cập nhật thủ công qua GitHub Releases.
+Khi build lại, nhập mới từ ZIP gốc để lấy đủ hotai, global_packs, resources và minemenu. Không dùng lại thư mục pack-src đã nhập bằng script cũ nếu thiếu bốn thư mục này. Bộ cài NSIS 0.1.7 chứa sẵn cả rmc.pak và rmc-017.pak. Chỉ phát hành một tệp Setup x64 cho cả cài mới và nâng cấp. Quy trình nhập mới gộp tất cả trong rmc.pak. Bản 0.1.7 cung cấp cập nhật thủ công qua GitHub Releases.
 
 ## Trạng thái
 
@@ -38,4 +38,4 @@ Bước nhập chỉ dùng khi chưa có work/pack-src. Máy build cần kết n
 
 ## Phát hành
 
-Tăng version trong package.json, chạy BUILD_RMC.cmd và nghiệm thu theo TESTS.md trên máy sạch. Xác minh quyền phân phối từng thành phần trước khi đưa bộ cài lên mạng. Tạo GitHub Release tại wrust0608/rmc-launcher với thẻ v tương ứng, đính kèm bộ cài x64, latest.yml và blockmap từ dist. Ứng dụng kiểm tra bản mới và mở trang phát hành trong Giới thiệu để người chơi tải bản đầy đủ. Build không tự phát hành. Không commit work, payload, manifest, dist, JAR, thông tin tài khoản hoặc chứng thư.
+Tăng version trong package.json, chạy BUILD_RMC.cmd và nghiệm thu theo TESTS.md trên máy sạch. Xác minh quyền phân phối từng thành phần trước khi đưa bộ cài lên mạng. Tạo GitHub Release tại wrust0608/rmc-launcher với thẻ v tương ứng, đính kèm duy nhất bộ cài Setup x64 và ghi SHA-256 trong nội dung Release. Ứng dụng kiểm tra bản mới và mở trang phát hành trong Giới thiệu để người chơi tải bản đầy đủ. Build không tự phát hành. Không commit work, payload, manifest, dist, JAR, thông tin tài khoản hoặc chứng thư.
